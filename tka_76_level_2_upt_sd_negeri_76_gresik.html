@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKA 76 Level 2 | UPT SD Negeri 76 Gresik</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome for crisp UI icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root {
+    --pusmendik-blue: #0e4a8c;
+    --pusmendik-dark: #092e57;
+    --pusmendik-accent: #1d70b8;
+    --bg-canvas: #eef2f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-canvas);
+    color: #1e293b;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .anbk-header-bg {
+    background: linear-gradient(90deg, #1e1b4b 0%, #0e4a8c 65%, #1d4ed8 100%);
+  }
+  .question-font-sm { font-size: 0.92rem; line-height: 1.6; }
+  .question-font-md { font-size: 1.05rem; line-height: 1.65; }
+  .question-font-lg { font-size: 1.2rem; line-height: 1.7; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  .token-chip { transition: all 0.15s ease; }
+  .token-chip:hover { transform: translateY(-1px); }
+  .option-card { transition: all 0.15s ease; }
+  .option-card:hover {
+    border-color: #3b82f6;
+    background-color: #f8fbff;
+  }
+  .option-card.selected {
+    border-color: #0e4a8c;
+    background-color: #eff6ff;
+    box-shadow: 0 0 0 1px #0e4a8c;
+  }
+  @media print {
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- ==================== GLOBAL TOP BAR (LOGIN & CONFIRM) ==================== -->
+  <header id="loginHeader" class="anbk-header-bg text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 12.27L4.74 11 4 11.33V16c0 2.76 3.58 5 8 5s8-2.24 8-5v-4.67L19.26 11 12 14.27z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-wide truncate">TKA 76</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-rose-500 text-white px-2 py-0.5 rounded-full">LEVEL 2 (HOTS)</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-blue-100 truncate">UPT SD Negeri 76 Gresik &bull; NPSN 20500642</p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 text-xs">
+        <i class="fa-solid fa-key text-amber-300"></i>
+        <span>Token Aktif:</span>
+        <strong id="headerActiveToken" class="tracking-widest font-mono text-amber-300 text-sm">TKA76L2</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SCREEN 1: LOGIN ==================== -->
+  <main id="loginScreen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-5 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      
+      <!-- Left Column: School Branding & Token Options -->
+      <div class="lg:col-span-2 anbk-header-bg text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-rose-500/90 text-white text-xs font-bold px-3 py-1 rounded-full mb-4 shadow-sm">
+            <i class="fa-solid fa-fire"></i>
+            <span>Tingkat Menengah &bull; Level 2</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">TKA 76 Level 2</h1>
+          <p class="text-sm text-blue-100 leading-relaxed">
+            Latihan soal penalaran tingkat lanjut (HOTS) untuk siswa <strong>UPT SD Negeri 76 Gresik</strong>.
+          </p>
+          <div class="mt-4 p-3 rounded-xl bg-white/10 border border-white/15 text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="text-blue-200">Sekolah</span>
+              <span class="font-semibold text-right">UPT SD Negeri 76 Gresik</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-200">NPSN</span>
+              <span class="font-mono font-bold text-amber-300">20500642</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-200">Mata Uji</span>
+              <span class="font-semibold">Literasi &amp; Numerasi L2</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-200">Alokasi Waktu</span>
+              <span class="font-semibold">40 Menit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Token Selector Panel -->
+        <div class="bg-slate-900/35 border border-white/15 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">
+              <i class="fa-solid fa-sliders mr-1"></i> Pilihan Token Level 2
+            </span>
+            <span class="text-[10px] text-blue-200">Klik untuk pilih</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" onclick="setActiveToken('TKA76L2')" data-token-btn="TKA76L2" class="token-chip text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-900 shadow-sm">TKA76L2</button>
+            <button type="button" onclick="setActiveToken('GRSKL2')" data-token-btn="GRSKL2" class="token-chip text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg bg-white/15 text-white hover:bg-white/25">GRSKL2</button>
+            <button type="button" onclick="setActiveToken('SDN76B')" data-token-btn="SDN76B" class="token-chip text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg bg-white/15 text-white hover:bg-white/25">SDN76B</button>
+            <button type="button" onclick="setActiveToken('JUARA76')" data-token-btn="JUARA76" class="token-chip text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg bg-white/15 text-white hover:bg-white/25">JUARA76</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="customTokenInput" type="text" maxlength="10" placeholder="Token kustom..." class="flex-1 bg-white/10 border border-white/25 rounded-lg px-2.5 py-1.5 text-xs font-mono uppercase text-white placeholder-blue-200/70 focus:outline-none focus:border-amber-300">
+            <button type="button" onclick="applyCustomToken()" class="text-xs font-bold bg-blue-500 hover:bg-blue-400 text-white px-3 py-1.5 rounded-lg shrink-0">Atur</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Student Login Form -->
+      <div class="lg:col-span-3 p-6 sm:p-8 flex flex-col justify-center">
+        <div class="mb-6">
+          <h2 class="text-xl font-extrabold text-slate-800">Login Peserta (Level 2)</h2>
+          <p class="text-sm text-slate-500 mt-1">Masukkan identitas Anda dan token Level 2 dari pengawas.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="usernameInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+              Nama Lengkap Peserta
+            </label>
+            <div class="relative">
+              <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input id="usernameInput" type="text" required placeholder="Contoh: Siti Rahmawati" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nisnInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                NISN / Nomor Peserta
+              </label>
+              <div class="relative">
+                <i class="fa-regular fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input id="nisnInput" type="text" required placeholder="Contoh: 0123456789" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-mono focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
+              </div>
+            </div>
+
+            <div>
+              <label for="kelasInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                Kelas
+              </label>
+              <div class="relative">
+                <i class="fa-solid fa-chalkboard-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <select id="kelasInput" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
+                  <option value="Kelas 6A">Kelas 6A</option>
+                  <option value="Kelas 6B">Kelas 6B</option>
+                  <option value="Kelas 5A">Kelas 5A</option>
+                  <option value="Kelas 5B">Kelas 5B</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="tokenInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+              Token Ujian
+            </label>
+            <div class="relative flex gap-2">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input id="tokenInput" type="text" required placeholder="Masukkan token aktif" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-mono font-bold uppercase tracking-widest focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition">
+              </div>
+              <button type="button" onclick="fillActiveToken()" class="px-3.5 py-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 shrink-0" title="Isi otomatis token aktif">
+                <i class="fa-solid fa-wand-magic-sparkles sm:mr-1"></i>
+                <span class="hidden sm:inline">Isi Token</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
+            <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+            <span id="loginErrorText">Token tidak valid.</span>
+          </div>
+
+          <button type="submit" class="w-full mt-2 py-3.5 px-6 rounded-xl bg-[#0e4a8c] hover:bg-[#093566] text-white font-bold text-sm shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <span>MASUK LEVEL 2</span>
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN 2: CONFIRMATION ==================== -->
+  <section id="confirmScreen" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="anbk-header-bg text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">Konfirmasi Data Peserta</h2>
+          <p class="text-xs text-blue-100">Simulasi TKA 76 &bull; Level 2 (Menengah / HOTS)</p>
+        </div>
+        <span class="text-xs font-mono bg-white/15 px-2.5 py-1 rounded-lg">NPSN: 20500642</span>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-slate-400">Nama Peserta</span>
+            <strong id="confirmName" class="text-slate-800">-</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-slate-400">NISN / No. Peserta</span>
+            <strong id="confirmNisn" class="font-mono text-slate-800">-</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-slate-400">Kelas</span>
+            <strong id="confirmKelas" class="text-slate-800">-</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-slate-400">Paket Soal</span>
+            <strong class="text-rose-600">Level 2 &bull; Literasi &amp; Numerasi</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-slate-400">Jumlah Soal</span>
+            <strong id="confirmCount" class="text-slate-800">10 Soal</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-slate-400">Alokasi Waktu</span>
+            <strong class="text-slate-800">40 Menit</strong>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 space-y-1.5">
+          <p class="font-bold flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> Petunjuk Level 2:</p>
+          <ul class="list-disc pl-5 space-y-1 text-amber-800">
+            <li>Soal Level 2 menuntut ketelitian membaca informasi, menghitung langkah ganda, dan menarik kesimpulan.</li>
+            <li>Terdapat 3 bentuk soal: <strong>Pilihan Ganda</strong>, <strong>Pilihan Ganda Kompleks</strong>, dan <strong>Kategori Benar/Salah</strong>.</li>
+            <li>Gunakan tombol <strong>Ragu-ragu</strong> apabila Anda ingin mengecek ulang jawaban sebelum mengumpulkan.</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 pt-2">
+          <button type="button" onclick="backToLogin()" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali
+          </button>
+          <button type="button" onclick="startExam()" class="px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2 transition">
+            <span>MULAI UJIAN</span>
+            <i class="fa-solid fa-play"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: EXAM INTERFACE ==================== -->
+  <div id="examScreen" class="hidden flex-1 flex flex-col">
+    <header class="anbk-header-bg text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 12.27L4.74 11 4 11.33V16c0 2.76 3.58 5 8 5s8-2.24 8-5v-4.67L19.26 11 12 14.27z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm sm:text-base leading-tight truncate flex items-center gap-2">
+              <span>TKA 76 &bull; Level 2</span>
+            </div>
+            <div id="examStudentBadge" class="text-[11px] text-blue-100 truncate">Peserta: -</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex items-center bg-white/10 rounded-lg p-0.5 border border-white/20">
+            <button type="button" onclick="setFontSize('sm')" class="px-2 py-1 text-[11px] font-bold rounded hover:bg-white/20" title="Teks Kecil">A-</button>
+            <button type="button" onclick="setFontSize('md')" class="px-2 py-1 text-xs font-bold rounded bg-white/20" title="Teks Normal">A</button>
+            <button type="button" onclick="setFontSize('lg')" class="px-2 py-1 text-sm font-bold rounded hover:bg-white/20" title="Teks Besar">A+</button>
+          </div>
+          <div class="bg-slate-900/40 border border-white/20 rounded-xl px-3 py-1.5 flex items-center gap-2 font-mono">
+            <i class="fa-regular fa-clock text-amber-300 text-xs sm:text-sm"></i>
+            <span id="timerDisplay" class="font-extrabold text-sm sm:text-base tracking-wider">40:00</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Soal Nomor</span>
+          <span id="currentNumBadge" class="w-8 h-8 rounded-lg bg-[#0e4a8c] text-white font-extrabold text-sm flex items-center justify-center shadow-sm">1</span>
+          <span id="questionTypeBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Pilihan Ganda</span>
+          <span class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200">HOTS Level 2</span>
+        </div>
+
+        <button type="button" onclick="openNavModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition">
+          <i class="fa-solid fa-table-cells"></i>
+          <span>Daftar Soal</span>
+          <span id="progressCountBadge" class="bg-emerald-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-mono">0/10</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+      <div id="questionPaper" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8 question-font-md min-h-[460px] flex flex-col justify-between">
+        <div>
+          <div id="stimulusContainer" class="mb-5 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-rose-500 text-slate-700"></div>
+          <div id="questionText" class="font-bold text-slate-900 mb-1.5"></div>
+          <p id="questionInstruction" class="text-xs sm:text-sm italic text-slate-500 mb-4"></p>
+          <div id="answerContainer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button type="button" id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-chevron-left"></i>
+            <span>Soal Sebelumnya</span>
+          </button>
+
+          <button type="button" id="flagBtn" onclick="toggleFlag()" class="px-5 py-3 rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+            <i id="flagIcon" class="fa-regular fa-square"></i>
+            <span>Ragu-ragu</span>
+          </button>
+
+          <button type="button" id="nextBtn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-[#0e4a8c] hover:bg-[#093566] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+            <span>Soal Berikutnya</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <button type="button" id="finishBtn" onclick="openFinishModal()" class="hidden px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+            <i class="fa-solid fa-check-double"></i>
+            <span>Selesai Ujian</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SCREEN 4: RESULT ==================== -->
+  <section id="resultScreen" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden text-center">
+      <div class="anbk-header-bg text-white p-6">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto mb-3">
+          <i class="fa-solid fa-trophy text-3xl text-amber-300"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold">Ujian Level 2 Selesai!</h2>
+        <p class="text-sm text-blue-100 mt-1">Hebat! Anda telah menyelesaikan simulasi <strong>TKA 76 Level 2</strong>.</p>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Nilai Akhir Level 2</div>
+        <div id="finalScore" class="text-6xl sm:text-7xl font-black text-[#0e4a8c] my-2 tabular-nums">0</div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-slate-400 font-semibold">Peserta</span>
+            <strong id="resName" class="text-slate-800 block truncate mt-0.5">-</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-slate-400 font-semibold">Kelas</span>
+            <strong id="resKelas" class="text-slate-800 block mt-0.5">-</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="block text-emerald-600 font-semibold">Jawaban Benar</span>
+            <strong id="resCorrect" class="text-emerald-800 text-sm block mt-0.5">0 / 10</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+            <span class="block text-blue-600 font-semibold">Token Dipakai</span>
+            <strong id="resToken" class="text-blue-800 font-mono block mt-0.5">-</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 no-print">
+          <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+            <i class="fa-solid fa-print mr-1.5"></i> Cetak Hasil
+          </button>
+          <button type="button" onclick="restartApp()" class="px-6 py-2.5 rounded-xl bg-[#0e4a8c] hover:bg-[#093566] text-white font-bold text-sm shadow-md transition">
+            <i class="fa-solid fa-rotate-right mr-1.5"></i> Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL: DAFTAR SOAL ==================== -->
+  <div id="navModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="anbk-header-bg text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base"><i class="fa-solid fa-table-cells mr-2"></i>Daftar Soal Level 2</h3>
+        <button type="button" onclick="closeNavModal()" class="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5">
+        <div id="navGrid" class="grid grid-cols-5 gap-2.5 mb-5"></div>
+        <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-3 border-t border-slate-200">
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300"></span> Belum Dijawab</div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span> Sudah Dijawab</div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400"></span> Ragu-ragu</div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-[#0e4a8c]"></span> Soal Aktif</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI SELESAI ==================== -->
+  <div id="finishModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-700 text-white px-5 py-3.5">
+        <h3 class="font-bold text-base"><i class="fa-solid fa-circle-check mr-2"></i>Konfirmasi Selesai Ujian</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="finishSummaryText" class="text-sm text-slate-700 leading-relaxed"></p>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeFinishModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50">
+            Batal, Cek Lagi
+          </button>
+          <button type="button" onclick="submitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md">
+            Ya, Selesai &amp; Kumpulkan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500 no-print">
+    &copy; 2026 <strong>TKA 76 Level 2</strong> &bull; UPT SD Negeri 76 Gresik (NPSN 20500642) &bull; Simulasi CBT Berbasis Pusmendik
+  </footer>
+
+<script>
+  // ==================== STATE & CONFIG ====================
+  let activeToken = 'TKA76L2';
+  let student = { name: '', nisn: '', kelas: '', token: '' };
+  let currentIndex = 0;
+  let answers = {};
+  let flags = {};
+  let timerSeconds = 40 * 60;
+  let timerInterval = null;
+
+  // Bank Soal TKA 76 LEVEL 2 (Literasi & Numerasi - Penalaran / HOTS)
+  const questions = [
+    {
+      id: 1,
+      type: 'single',
+      typeLabel: 'Pilihan Ganda',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Bank Sampah di Lingkungan Sekolah</p>
+                 <p>Sejak 2025, UPT SD Negeri 76 Gresik menjalankan program <em>Bank Sampah Ceria</em>. Setiap siswa membawa sampah plastik bersih dari rumah untuk ditimbang. Pada bulan Januari terkumpul 42 kg, Februari 58 kg, dan Maret 75 kg. Uang hasil penjualan sampah digunakan untuk membeli bibit pohon dan buku bacaan perpustakaan.</p>`,
+      question: 'Apa kesimpulan yang paling tepat mengenai perkembangan program Bank Sampah Ceria selama tiga bulan tersebut?',
+      instruction: 'Pilihlah satu jawaban yang paling tepat.',
+      options: [
+        'Minat siswa membawa sampah plastik menurun drastis pada bulan Maret.',
+        'Jumlah sampah plastik yang terkumpul selalu meningkat setiap bulannya.',
+        'Seluruh uang hasil penjualan sampah dibagikan kembali kepada siswa.',
+        'Program Bank Sampah Ceria hanya berjalan pada bulan Januari.'
+      ],
+      correct: 1
+    },
+    {
+      id: 2,
+      type: 'multiple',
+      typeLabel: 'PG Kompleks',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Energi Terbarukan Panel Surya</p>
+                 <p>Panel surya mengubah energi cahaya matahari menjadi energi listrik tanpa menghasilkan asap atau polusi udara. Meskipun biaya pemasangan awalnya cukup tinggi, dalam jangka panjang panel surya sangat hemat karena sumber energinya gratis dan tidak akan habis.</p>`,
+      question: 'Berdasarkan paragraf tersebut, pernyataan mana saja yang merupakan keunggulan panel surya?',
+      instruction: 'Pilihlah lebih dari satu jawaban yang benar.',
+      options: [
+        'Ramah lingkungan karena tidak menghasilkan polusi udara.',
+        'Biaya pemasangan awalnya sangat murah.',
+        'Sumber energinya berasal dari matahari yang tidak akan habis.',
+        'Hemat biaya dalam penggunaan jangka panjang.'
+      ],
+      correct: [0, 2, 3]
+    },
+    {
+      id: 3,
+      type: 'category',
+      typeLabel: 'Benar / Salah',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Aturan Lomba Menggambar Hari Pendidikan</p>
+                 <p>Lomba diikuti oleh siswa kelas 4, 5, dan 6. Durasi lomba 90 menit mulai pukul 08.00 WIB. Peserta wajib membawa alat gambar sendiri, sedangkan kertas gambar disediakan oleh panitia. Peserta yang terlambat lebih dari 15 menit tetap boleh mengikuti lomba, tetapi tidak mendapat tambahan waktu.</p>`,
+      question: 'Tentukan apakah setiap pernyataan berikut Benar atau Salah berdasarkan teks!',
+      instruction: 'Klik tombol Benar atau Salah pada setiap pernyataan.',
+      statements: [
+        'Lomba menggambar akan berakhir pada pukul 09.30 WIB.',
+        'Peserta harus membeli kertas gambar sendiri dari luar sekolah.',
+        'Siswa yang datang pukul 08.20 WIB tetap boleh ikut lomba namun waktunya berkurang.'
+      ],
+      correct: ['Benar', 'Salah', 'Benar']
+    },
+    {
+      id: 4,
+      type: 'single',
+      typeLabel: 'Pilihan Ganda',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Diskon Buku di Toko Cerdas</p>
+                 <p>Dina ingin membeli sebuah kamus seharga <strong>Rp80.000,00</strong>. Karena sedang ada promo bulan buku, toko memberikan diskon sebesar <strong>25%</strong>.</p>`,
+      question: 'Jika Dina membayar dengan selembar uang Rp100.000,00, berapa uang kembalian yang diterima Dina?',
+      instruction: 'Pilihlah satu jawaban yang paling tepat.',
+      options: ['Rp20.000,00', 'Rp25.000,00', 'Rp40.000,00', 'Rp60.000,00'],
+      correct: 2
+    },
+    {
+      id: 5,
+      type: 'single',
+      typeLabel: 'Pilihan Ganda',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Jadwal Latihan Ekstrakurikuler (KPK)</p>
+                 <p>Regu Pramuka berlatih setiap <strong>4 hari</strong> sekali, sedangkan Tim Futsal berlatih setiap <strong>6 hari</strong> sekali. Pada tanggal <strong>10 Agustus</strong>, kedua kegiatan tersebut berlatih bersama-sama.</p>`,
+      question: 'Pada tanggal berapa kedua kegiatan tersebut akan berlatih bersama-sama lagi untuk berikutnya?',
+      instruction: 'Pilihlah satu jawaban yang paling tepat.',
+      options: ['16 Agustus', '20 Agustus', '22 Agustus', '24 Agustus'],
+      correct: 2
+    },
+    {
+      id: 6,
+      type: 'single',
+      typeLabel: 'Pilihan Ganda',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Perjalanan Sepeda ke Rumah Nenek</p>
+                 <p>Jarak antara rumah Bima dan rumah neneknya adalah <strong>18 km</strong>. Bima bersepeda dengan kecepatan rata-rata <strong>12 km/jam</strong> dan berangkat pada pukul <strong>07.00 WIB</strong> tanpa berhenti.</p>`,
+      question: 'Pada pukul berapa Bima tiba di rumah neneknya?',
+      instruction: 'Pilihlah satu jawaban yang paling tepat.',
+      options: ['08.00 WIB', '08.15 WIB', '08.30 WIB', '09.00 WIB'],
+      correct: 2
+    },
+    {
+      id: 7,
+      type: 'multiple',
+      typeLabel: 'PG Kompleks',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Bak Mandi Berbentuk Balok</p>
+                 <p>Sebuah bak mandi berbentuk balok memiliki panjang 100 cm, lebar 60 cm, dan tinggi 80 cm. Saat ini bak mandi tersebut terisi air sebanyak <strong>¾ bagian</strong> dari volume penuh.</p>`,
+      question: 'Manakah pernyataan yang BENAR mengenai bak mandi tersebut? (1 liter = 1.000 cm&sup3;)',
+      instruction: 'Pilihlah lebih dari satu jawaban yang benar.',
+      options: [
+        'Volume penuh bak mandi adalah 480 liter.',
+        'Volume air yang ada di dalam bak saat ini adalah 360 liter.',
+        'Untuk memenuhi bak mandi, dibutuhkan tambahan air 100 liter.',
+        'Tinggi permukaan air saat ini adalah 60 cm.'
+      ],
+      correct: [0, 1, 3]
+    },
+    {
+      id: 8,
+      type: 'category',
+      typeLabel: 'Benar / Salah',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Nilai Ulangan Matematika 5 Siswa</p>
+                 <p>Berikut adalah nilai ulangan Matematika lima siswa: <strong>70, 80, 90, 80, dan 100</strong>.</p>`,
+      question: 'Tentukan pernyataan berikut Benar atau Salah berdasarkan data nilai di atas!',
+      instruction: 'Klik tombol Benar atau Salah pada setiap pernyataan.',
+      statements: [
+        'Nilai rata-rata (mean) kelima siswa tersebut adalah 84.',
+        'Modus (nilai yang paling sering muncul) adalah 90.',
+        'Selisih antara nilai tertinggi dan terendah adalah 30.'
+      ],
+      correct: ['Benar', 'Salah', 'Benar']
+    },
+    {
+      id: 9,
+      type: 'single',
+      typeLabel: 'Pilihan Ganda',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Perbandingan Kelereng</p>
+                 <p>Perbandingan banyak kelereng Andi dan Budi adalah <strong>3 : 5</strong>. Jika jumlah seluruh kelereng mereka berdua adalah <strong>64 butir</strong>.</p>`,
+      question: 'Berapakah selisih banyak kelereng Andi dan Budi?',
+      instruction: 'Pilihlah satu jawaban yang paling tepat.',
+      options: ['8 butir', '12 butir', '16 butir', '24 butir'],
+      correct: 2
+    },
+    {
+      id: 10,
+      type: 'single',
+      typeLabel: 'Pilihan Ganda',
+      stimulus: `<p class="font-bold text-slate-800 mb-1">Penggunaan Air Bersih</p>
+                 <p>Air keran yang bocor dan menetes terus-menerus dapat membuang sekitar 15 liter air per jam. Jika dibiarkan selama 24 jam, air yang terbuang sangat banyak sehingga dapat merugikan lingkungan dan menambah tagihan air.</p>`,
+      question: 'Jika keran bocor tersebut dibiarkan selama 1 hari penuh (24 jam), berapa liter air yang terbuang sia-sia?',
+      instruction: 'Pilihlah satu jawaban yang paling tepat.',
+      options: ['240 liter', '300 liter', '360 liter', '420 liter'],
+      correct: 2
+    }
+  ];
+
+  // ==================== TOKEN SELECTION ====================
+  function setActiveToken(token) {
+    activeToken = token.toUpperCase().trim();
+    document.getElementById('headerActiveToken').textContent = activeToken;
+
+    document.querySelectorAll('[data-token-btn]').forEach(btn => {
+      if (btn.getAttribute('data-token-btn') === activeToken) {
+        btn.className = 'token-chip text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-900 shadow-sm';
+      } else {
+        btn.className = 'token-chip text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg bg-white/15 text-white hover:bg-white/25';
+      }
+    });
+  }
+
+  function applyCustomToken() {
+    const val = document.getElementById('customTokenInput').value.trim().toUpperCase();
+    if (!val || val.length < 3) {
+      showLoginError('Token kustom minimal 3 karakter.');
+      return;
+    }
+    setActiveToken(val);
+    document.getElementById('tokenInput').value = val;
+    document.getElementById('loginError').classList.add('hidden');
+  }
+
+  function fillActiveToken() {
+    document.getElementById('tokenInput').value = activeToken;
+    document.getElementById('loginError').classList.add('hidden');
+  }
+
+  function showLoginError(msg) {
+    const err = document.getElementById('loginError');
+    document.getElementById('loginErrorText').textContent = msg;
+    err.classList.remove('hidden');
+  }
+
+  // ==================== LOGIN & CONFIRM ====================
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('usernameInput').value.trim();
+    const nisn = document.getElementById('nisnInput').value.trim();
+    const kelas = document.getElementById('kelasInput').value;
+    const token = document.getElementById('tokenInput').value.trim().toUpperCase();
+
+    if (!name || !nisn) {
+      showLoginError('Harap lengkapi Nama dan NISN peserta.');
+      return;
+    }
+    if (token !== activeToken) {
+      showLoginError(`Token salah! Token Level 2 yang aktif saat ini adalah "${activeToken}".`);
+      return;
+    }
+
+    student = { name, nisn, kelas, token };
+    document.getElementById('loginError').classList.add('hidden');
+    document.getElementById('confirmName').textContent = name;
+    document.getElementById('confirmNisn').textContent = nisn;
+    document.getElementById('confirmKelas').textContent = kelas;
+    document.getElementById('confirmCount').textContent = `${questions.length} Soal`;
+
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('confirmScreen').classList.remove('hidden');
+  });
+
+  function backToLogin() {
+    document.getElementById('confirmScreen').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+  }
+
+  // ==================== EXAM LOGIC ====================
+  function startExam() {
+    currentIndex = 0;
+    answers = {};
+    flags = {};
+    timerSeconds = 40 * 60;
+
+    document.getElementById('examStudentBadge').textContent = `${student.name} (${student.kelas})`;
+    document.getElementById('loginHeader').classList.add('hidden');
+    document.getElementById('confirmScreen').classList.add('hidden');
+    document.getElementById('examScreen').classList.remove('hidden');
+
+    renderQuestion();
+    startTimer();
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function setFontSize(size) {
+    const paper = document.getElementById('questionPaper');
+    paper.classList.remove('question-font-sm', 'question-font-md', 'question-font-lg');
+    paper.classList.add(`question-font-${size}`);
+  }
+
+  function isAnswered(q) {
+    const ans = answers[q.id];
+    if (q.type === 'single') return ans !== undefined;
+    if (q.type === 'multiple') return Array.isArray(ans) && ans.length > 0;
+    if (q.type === 'category') return Array.isArray(ans) && ans.filter(Boolean).length === q.statements.length;
+    return false;
+  }
+
+  function updateProgressBadge() {
+    const count = questions.filter(isAnswered).length;
+    document.getElementById('progressCountBadge').textContent = `${count}/${questions.length}`;
+  }
+
+  function renderQuestion() {
+    const q = questions[currentIndex];
+    document.getElementById('currentNumBadge').textContent = currentIndex + 1;
+    document.getElementById('questionTypeBadge').textContent = q.typeLabel;
+    document.getElementById('stimulusContainer').innerHTML = q.stimulus;
+    document.getElementById('questionText').textContent = q.question;
+    document.getElementById('questionInstruction').textContent = q.instruction;
+
+    const container = document.getElementById('answerContainer');
+    container.innerHTML = '';
+
+    if (q.type === 'single') {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      q.options.forEach((opt, idx) => {
+        const selected = answers[q.id] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${selected ? 'selected' : 'border-slate-200 bg-white'}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-extrabold border ${selected ? 'bg-[#0e4a8c] border-[#0e4a8c] text-white' : 'border-slate-300 text-slate-600 bg-slate-50'}">${letters[idx]}</span>
+          <span class="pt-0.5 text-slate-800">${opt}</span>
+        `;
+        btn.onclick = () => {
+          answers[q.id] = idx;
+          renderQuestion();
+        };
+        container.appendChild(btn);
+      });
+    } else if (q.type === 'multiple') {
+      const currentArr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
+      q.options.forEach((opt, idx) => {
+        const selected = currentArr.includes(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${selected ? 'selected' : 'border-slate-200 bg-white'}`;
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-md shrink-0 flex items-center justify-center text-xs font-bold border mt-0.5 ${selected ? 'bg-[#0e4a8c] border-[#0e4a8c] text-white' : 'border-slate-300 text-transparent bg-slate-50'}"><i class="fa-solid fa-check"></i></span>
+          <span class="text-slate-800">${opt}</span>
+        `;
+        btn.onclick = () => {
+          const next = currentArr.includes(idx)
+            ? currentArr.filter(i => i !== idx)
+            : [...currentArr, idx].sort((a, b) => a - b);
+          answers[q.id] = next;
+          renderQuestion();
+        };
+        container.appendChild(btn);
+      });
+    } else if (q.type === 'category') {
+      const currentArr = Array.isArray(answers[q.id]) ? answers[q.id] : Array(q.statements.length).fill(null);
+      const tableWrap = document.createElement('div');
+      tableWrap.className = 'overflow-x-auto rounded-xl border border-slate-200';
+      let rows = '';
+      q.statements.forEach((st, idx) => {
+        const val = currentArr[idx];
+        rows += `
+          <tr class="border-t border-slate-200 bg-white">
+            <td class="p-3 sm:p-4 text-slate-800">${st}</td>
+            <td class="p-2 text-center">
+              <button type="button" onclick="setCategoryAnswer(${q.id}, ${idx}, 'Benar')" class="w-20 py-2 rounded-lg text-xs font-bold border transition ${val === 'Benar' ? 'bg-[#0e4a8c] text-white border-[#0e4a8c]' : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-blue-50'}">Benar</button>
+            </td>
+            <td class="p-2 text-center">
+              <button type="button" onclick="setCategoryAnswer(${q.id}, ${idx}, 'Salah')" class="w-20 py-2 rounded-lg text-xs font-bold border transition ${val === 'Salah' ? 'bg-[#0e4a8c] text-white border-[#0e4a8c]' : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-blue-50'}">Salah</button>
+            </td>
+          </tr>
+        `;
+      });
+      tableWrap.innerHTML = `
+        <table class="w-full text-sm border-collapse min-w-[460px]">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="text-left p-3 sm:p-4">Pernyataan</th>
+              <th class="p-3 w-28 text-center">Benar</th>
+              <th class="p-3 w-28 text-center">Salah</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      container.appendChild(tableWrap);
+    }
+
+    const isFlagged = !!flags[q.id];
+    const flagBtn = document.getElementById('flagBtn');
+    const flagIcon = document.getElementById('flagIcon');
+    if (isFlagged) {
+      flagBtn.className = 'px-5 py-3 rounded-xl border-2 border-amber-500 bg-amber-400 text-slate-900 font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm';
+      flagIcon.className = 'fa-solid fa-square-check';
+    } else {
+      flagBtn.className = 'px-5 py-3 rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm flex items-center justify-center gap-2 transition';
+      flagIcon.className = 'fa-regular fa-square';
+    }
+
+    document.getElementById('prevBtn').disabled = currentIndex === 0;
+    const isLast = currentIndex === questions.length - 1;
+    document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+    document.getElementById('finishBtn').classList.toggle('hidden', !isLast);
+
+    updateProgressBadge();
+  }
+
+  function setCategoryAnswer(qId, idx, value) {
+    const q = questions.find(item => item.id === qId);
+    const current = Array.isArray(answers[qId]) ? [...answers[qId]] : Array(q.statements.length).fill(null);
+    current[idx] = value;
+    answers[qId] = current;
+    renderQuestion();
+  }
+
+  function toggleFlag() {
+    const q = questions[currentIndex];
+    flags[q.id] = !flags[q.id];
+    renderQuestion();
+  }
+
+  function prevQuestion() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  }
+
+  function nextQuestion() {
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    }
+  }
+
+  // ==================== NAVIGATION MODAL ====================
+  function openNavModal() {
+    const grid = document.getElementById('navGrid');
+    grid.innerHTML = '';
+    questions.forEach((q, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      let classes = 'h-11 rounded-xl font-bold text-sm border transition ';
+      if (idx === currentIndex) {
+        classes += 'bg-[#0e4a8c] text-white border-[#0e4a8c] ring-2 ring-blue-300';
+      } else if (flags[q.id]) {
+        classes += 'bg-amber-400 text-slate-900 border-amber-500';
+      } else if (isAnswered(q)) {
+        classes += 'bg-emerald-500 text-white border-emerald-600';
+      } else {
+        classes += 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+      }
+      btn.className = classes;
+      btn.textContent = idx + 1;
+      btn.onclick = () => {
+        currentIndex = idx;
+        renderQuestion();
+        closeNavModal();
+      };
+      grid.appendChild(btn);
+    });
+    document.getElementById('navModal').classList.remove('hidden');
+  }
+
+  function closeNavModal() {
+    document.getElementById('navModal').classList.add('hidden');
+  }
+
+  // ==================== FINISH & SCORING ====================
+  function openFinishModal() {
+    const answeredCount = questions.filter(isAnswered).length;
+    const unanswered = questions.length - answeredCount;
+    const flaggedCount = questions.filter(q => flags[q.id]).length;
+
+    let msg = `Anda telah menjawab <strong>${answeredCount}</strong> dari <strong>${questions.length}</strong> soal Level 2.`;
+    if (unanswered > 0) msg += ` Masih ada <strong class="text-red-600">${unanswered} soal belum dijawab</strong>.`;
+    if (flaggedCount > 0) msg += ` Terdapat <strong class="text-amber-600">${flaggedCount} soal ragu-ragu</strong>.`;
+    msg += ' Apakah Anda yakin ingin mengumpulkan jawaban?';
+
+    document.getElementById('finishSummaryText').innerHTML = msg;
+    document.getElementById('finishModal').classList.remove('hidden');
+  }
+
+  function closeFinishModal() {
+    document.getElementById('finishModal').classList.add('hidden');
+  }
+
+  function calculateCorrect() {
+    let correct = 0;
+    questions.forEach(q => {
+      const ans = answers[q.id];
+      if (q.type === 'single') {
+        if (ans === q.correct) correct++;
+      } else if (q.type === 'multiple') {
+        if (Array.isArray(ans) && JSON.stringify([...ans].sort()) === JSON.stringify([...q.correct].sort())) {
+          correct++;
+        }
+      } else if (q.type === 'category') {
+        if (Array.isArray(ans) && JSON.stringify(ans) === JSON.stringify(q.correct)) {
+          correct++;
+        }
+      }
+    });
+    return correct;
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    closeFinishModal();
+    closeNavModal();
+
+    const correct = calculateCorrect();
+    const score = Math.round((correct / questions.length) * 100);
+
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('resName').textContent = student.name;
+    document.getElementById('resKelas').textContent = student.kelas;
+    document.getElementById('resCorrect').textContent = `${correct} / ${questions.length}`;
+    document.getElementById('resToken').textContent = student.token;
+
+    document.getElementById('examScreen').classList.add('hidden');
+    document.getElementById('loginHeader').classList.remove('hidden');
+    document.getElementById('resultScreen').classList.remove('hidden');
+  }
+
+  function restartApp() {
+    document.getElementById('resultScreen').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+    document.getElementById('loginForm').reset();
+  }
+</script>
+</body>
+</html>
