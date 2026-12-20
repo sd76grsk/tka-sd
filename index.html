@@ -8,80 +8,586 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; font-family: 'Inter', system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
-    .shell { display: flex; flex-direction: column; height: 100vh; }
-    .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 16px; background: linear-gradient(90deg, #092e57 0%, #1e293b 65%, #451a03 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+    :root {
+      --bg-dark: #0b1120;
+      --surface: #111827;
+      --surface-elevated: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.18);
+      --accent-text: #38bdf8;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-title { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em; }
-    .brand-sub { font-size: 0.72rem; color: #cbd5e1; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* ==================== HEADER ==================== */
+    .portal-header {
+      background: linear-gradient(135deg, #0b1528 0%, #0f1e3a 55%, #111827 100%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      z-index: 20;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .shell.focus-mode .portal-header {
+      display: none;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(14, 165, 233, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fbbf24;
+    }
+
+    .brand-info {
+      min-width: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .badge-cbt {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub strong {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* ==================== TOOLBAR ACTIONS ==================== */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .active-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-tool:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-tool svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== NAVIGATION TABS ==================== */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
     .tab-btn {
-      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08);
-      color: #e2e8f0; padding: 7px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
     }
-    .tab-btn:hover { background: rgba(255,255,255,0.18); }
-    .tab-btn.active { background: #f59e0b; color: #0f172a; border-color: #fbbf24; }
-    .actions { display: flex; gap: 6px; align-items: center; }
-    .action-btn {
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.55);
-      color: #f8fafc; padding: 7px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600;
-      cursor: pointer; text-decoration: none;
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transform: translateY(-1px);
     }
-    .action-btn:hover { background: rgba(255,255,255,0.16); }
-    .stage { position: relative; flex: 1; width: 100%; background: #eef2f6; }
-    iframe { width: 100%; height: 100%; border: 0; display: block; background: #eef2f6; }
+
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot-color, #38bdf8);
+      flex-shrink: 0;
+    }
+
+    .tab-duration {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .tab-btn.active .tab-duration {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    /* ==================== STAGE & IFRAME ==================== */
+    .stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: #eef2f6;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #eef2f6;
+    }
+
+    /* Loading Overlay */
+    .loader-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(238, 242, 246, 0.92);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .loader-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #cbd5e1;
+      border-top-color: #0e4a8c;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .loader-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Floating button to exit Focus Mode */
+    .exit-focus-btn {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 50;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .exit-focus-btn:hover {
+      background: #0f172a;
+      transform: translateY(-2px);
+    }
+
+    .shell.focus-mode .exit-focus-btn {
+      display: inline-flex;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      .active-pill, .nav-label {
+        display: none;
+      }
+      .btn-tool span {
+        display: none;
+      }
+      .btn-tool {
+        padding: 7px 9px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-top {
+        padding: 8px 12px;
+      }
+      .nav-bar {
+        padding: 7px 12px;
+      }
+      .badge-cbt {
+        display: none;
+      }
+      .brand-title {
+        font-size: 0.86rem;
+      }
+      .brand-sub {
+        font-size: 0.68rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <div>
-          <div class="brand-title">PORTAL TKA 76 &bull; UPT SD NEGERI 76 GRESIK</div>
-          <div class="brand-sub">NPSN 20500642 &bull; Pilih level ujian di bawah</div>
+  <div class="shell" id="appShell">
+    <header class="portal-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 12.27L4.74 11 4 11.33V16c0 2.76 3.58 5 8 5s8-2.24 8-5v-4.67L19.26 11 12 14.27z"/>
+            </svg>
+          </div>
+          <div class="brand-info">
+            <div class="brand-row">
+              <span class="brand-title">PORTAL SIMULASI TKA 76</span>
+              <span class="badge-cbt">CBT Pusmendik</span>
+            </div>
+            <div class="brand-sub">
+              UPT SD Negeri 76 Gresik &bull; NPSN <strong>20500642</strong> &bull; By Ilmi
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="active-pill" id="activePill">
+            <span class="active-dot"></span>
+            <span id="activePillText">Latihan &bull; 30m</span>
+          </div>
+
+          <button type="button" class="btn-tool" id="reloadFrameBtn" title="Muat ulang level aktif">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span>Muat Ulang</span>
+          </button>
+
+          <button type="button" class="btn-tool" id="focusModeBtn" title="Sembunyikan header agar layar ujian lebih luas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Mode Fokus</span>
+          </button>
+
+          <button type="button" class="btn-tool" id="fullscreenBtn" title="Layar penuh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"/>
+              <polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+            <span>Layar Penuh</span>
+          </button>
+
+          <a class="btn-tool" id="openTabLink" href="tka_76_latihan_upt_sd_negeri_76_gresik.html" target="_blank" rel="noopener" title="Buka di tab baru">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>Tab Baru</span>
+          </a>
         </div>
       </div>
 
-      <nav class="tabs" id="levelTabs" aria-label="Pilih Level TKA 76">
-        <button class="tab-btn active" data-src="tka_76_latihan_upt_sd_negeri_76_gresik.html" data-level="Latihan">Latihan (30m)</button>
-        <button class="tab-btn active" data-src="tka_76_level_1_upt_sd_negeri_76_gresik.html" data-level="Level 1">Level 1 (30m)</button>
-        <button class="tab-btn" data-src="tka_76_level_2_upt_sd_negeri_76_gresik.html" data-level="Level 2">Level 2 (40m)</button>
-        <button class="tab-btn" data-src="tka_76_level_3_upt_sd_negeri_76_gresik.html" data-level="Level 3">Level 3 (50m)</button>
-        <button class="tab-btn" data-src="tka_76_level_4_upt_sd_negeri_76_gresik.html" data-level="Level 4">Level 4 (60m)</button>
-        <button class="tab-btn" data-src="tka_76_level_5_upt_sd_negeri_76_gresik.html" data-level="Level 5">Level 5 (75m)</button>
-      </nav>
+      <nav class="nav-bar" id="levelTabs" aria-label="Pilih Paket Simulasi TKA 76">
+        <span class="nav-label">Paket Soal:</span>
 
-      <div class="actions">
-        <button type="button" class="action-btn" id="reloadFrameBtn" title="Muat ulang level aktif">Reload</button>
-        <a class="action-btn" id="openTabLink" href="tka_76_upt_sd_negeri_76_gresik.html" target="_blank" rel="noopener">Buka Penuh</a>
-      </div>
+        <button type="button" class="tab-btn active" style="--dot-color: #38bdf8;"
+          data-src="tka_76_latihan_upt_sd_negeri_76_gresik.html"
+          data-level="Latihan"
+          data-duration="30m"
+          data-accent="#0ea5e9">
+          <span class="tab-dot"></span>
+          <span>Latihan</span>
+          <span class="tab-duration">30m</span>
+        </button>
+
+        <button type="button" class="tab-btn" style="--dot-color: #3b82f6;"
+          data-src="tka_76_level_1_upt_sd_negeri_76_gresik.html"
+          data-level="Level 1"
+          data-duration="30m"
+          data-accent="#2563eb">
+          <span class="tab-dot"></span>
+          <span>Level 1</span>
+          <span class="tab-duration">30m</span>
+        </button>
+
+        <button type="button" class="tab-btn" style="--dot-color: #f43f5e;"
+          data-src="tka_76_level_2_upt_sd_negeri_76_gresik.html"
+          data-level="Level 2 (HOTS)"
+          data-duration="40m"
+          data-accent="#e11d48">
+          <span class="tab-dot"></span>
+          <span>Level 2</span>
+          <span class="tab-duration">40m</span>
+        </button>
+
+        <button type="button" class="tab-btn" style="--dot-color: #818cf8;"
+          data-src="tka_76_level_3_upt_sd_negeri_76_gresik.html"
+          data-level="Level 3 (Mastery)"
+          data-duration="50m"
+          data-accent="#6366f1">
+          <span class="tab-dot"></span>
+          <span>Level 3</span>
+          <span class="tab-duration">50m</span>
+        </button>
+
+        <button type="button" class="tab-btn" style="--dot-color: #10b981;"
+          data-src="tka_76_level_4_upt_sd_negeri_76_gresik.html"
+          data-level="Level 4 (Grandmaster)"
+          data-duration="60m"
+          data-accent="#059669">
+          <span class="tab-dot"></span>
+          <span>Level 4</span>
+          <span class="tab-duration">60m</span>
+        </button>
+
+        <button type="button" class="tab-btn" style="--dot-color: #f59e0b;"
+          data-src="tka_76_level_5_upt_sd_negeri_76_gresik.html"
+          data-level="Level 5 (Mythic)"
+          data-duration="75m"
+          data-accent="#d97706">
+          <span class="tab-dot"></span>
+          <span>Level 5</span>
+          <span class="tab-duration">75m</span>
+        </button>
+      </nav>
     </header>
 
     <main class="stage">
-      <iframe id="examFrame" src="tka_76_upt_sd_negeri_76_gresik.html" title="Simulasi TKA 76"></iframe>
+      <div class="loader-overlay visible" id="frameLoader" aria-live="polite">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loaderText">Memuat simulasi TKA 76...</div>
+      </div>
+
+      <iframe
+        id="examFrame"
+        src="tka_76_latihan_upt_sd_negeri_76_gresik.html"
+        title="Simulasi TKA 76 UPT SD Negeri 76 Gresik"
+        allow="fullscreen">
+      </iframe>
     </main>
+
+    <button type="button" class="exit-focus-btn" id="exitFocusBtn" title="Tampilkan kembali menu level">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <span>Menu Level</span>
+    </button>
   </div>
 
   <script>
+    const shell = document.getElementById('appShell');
     const buttons = [...document.querySelectorAll('#levelTabs .tab-btn')];
     const frame = document.getElementById('examFrame');
+    const loader = document.getElementById('frameLoader');
+    const loaderText = document.getElementById('loaderText');
+    const activePillText = document.getElementById('activePillText');
     const reloadBtn = document.getElementById('reloadFrameBtn');
     const openTabLink = document.getElementById('openTabLink');
+    const focusModeBtn = document.getElementById('focusModeBtn');
+    const exitFocusBtn = document.getElementById('exitFocusBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    function showLoader(label) {
+      loaderText.textContent = `Memuat TKA 76 ${label}...`;
+      loader.classList.add('visible');
+    }
+
+    function hideLoader() {
+      loader.classList.remove('visible');
+    }
+
+    frame.addEventListener('load', hideLoader);
 
     function activateLevel(src, updateHash = true) {
       const target = buttons.find((b) => b.dataset.src === src) || buttons[0];
+      const nextSrc = target.dataset.src;
+      const levelName = target.dataset.level;
+      const duration = target.dataset.duration;
+      const accent = target.dataset.accent || '#0ea5e9';
+
       buttons.forEach((b) => b.classList.toggle('active', b === target));
-      frame.src = target.dataset.src;
-      openTabLink.href = target.dataset.src;
-      document.title = `TKA 76 ${target.dataset.level} | UPT SD Negeri 76 Gresik`;
+      target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+      document.documentElement.style.setProperty('--accent', accent);
+      activePillText.textContent = `${levelName} \u2022 ${duration}`;
+      openTabLink.href = nextSrc;
+      document.title = `TKA 76 ${levelName} | UPT SD Negeri 76 Gresik By Ilmi`;
+
+      if (frame.getAttribute('src') !== nextSrc) {
+        showLoader(levelName);
+        frame.setAttribute('src', nextSrc);
+      }
+
       if (updateHash) {
-        history.replaceState(null, '', '#level=' + encodeURIComponent(target.dataset.src));
+        history.replaceState(null, '', '#level=' + encodeURIComponent(nextSrc));
       }
     }
 
@@ -90,11 +596,39 @@
     });
 
     reloadBtn.addEventListener('click', () => {
-      frame.contentWindow?.location.reload();
+      const activeBtn = buttons.find((b) => b.classList.contains('active')) || buttons[0];
+      showLoader(activeBtn.dataset.level);
+      try {
+        frame.contentWindow.location.reload();
+      } catch {
+        frame.src = frame.src;
+      }
     });
 
+    // Mode Fokus (sembunyikan header portal saat mengerjakan)
+    focusModeBtn.addEventListener('click', () => shell.classList.add('focus-mode'));
+    exitFocusBtn.addEventListener('click', () => shell.classList.remove('focus-mode'));
+
+    // Tombol Layar Penuh
+    fullscreenBtn.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        console.warn('Fullscreen tidak didukung:', err);
+      }
+    });
+
+    // Pulihkan level dari URL hash jika dibuka lewat link langsung
     const hashSrc = new URLSearchParams(location.hash.slice(1)).get('level');
-    if (hashSrc) activateLevel(hashSrc, false);
+    if (hashSrc) {
+      activateLevel(hashSrc, false);
+    } else {
+      activateLevel(buttons[0].dataset.src, false);
+    }
   </script>
 </body>
 </html>
